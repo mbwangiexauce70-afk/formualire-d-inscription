@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maîtriser la Base de HTML et CSS</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+  body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; display: flex; justify-content: center; }
+  .container { width: 100%; max-width: 480px; }
+  .hero { background: white; border-radius: 22px 22px 0 0; padding: 30px 25px 20px; text-align: center; }
+  .badge { display: inline-block; background: #fef3c7; color: #92400e; font-size: 12px; font-weight: 800; padding: 6px 14px; border-radius: 20px; letter-spacing: 1px; }
+  .hero h1 { font-size: 27px; margin: 14px 0 8px; line-height: 1.25; color: #111; }
+  .hero h1 span { color: #7c3aed; }
+  .hero p { color: #666; font-size: 14px; line-height: 1.6; }
+  .avantages { background: #f8fafc; padding: 15px 20px; display: flex; gap: 10px; justify-content: space-between; text-align: center; border-top: 1px solid #eee; border-bottom: 1px solid #eee; }
+  .avantages div { flex: 1; }
+  .avantages b { display: block; font-size: 20px; }
+  .avantages span { font-size: 11px; color: #555; font-weight: 600; }
+  .places-box { background: #fff7ed; border: 2px solid #f59e0b; padding: 15px; border-radius: 14px; margin-bottom: 15px; text-align: center; }
+  .places-box b { color: #92400e; font-size: 15px; }
+  .barre { background: #e5e7eb; height: 12px; border-radius: 20px; overflow: hidden; margin: 10px 0 6px; }
+  .remplissage { background: linear-gradient(90deg, #f59e0b, #ef4444); height: 100%; width: 0%; transition: 0.5s; }
+  .places-box small { color: #78350f; font-size: 12px; }
+  .card { background: white; padding: 25px; border-radius: 0 0 22px 22px; box-shadow: 0 20px 40px rgba(0,0,0,0.25); }
+  .prix-box { background: linear-gradient(90deg, #f59e0b, #ef4444); color: white; padding: 14px; border-radius: 14px; text-align: center; margin-bottom: 10px; }
+  .prix-box b { font-size: 22px; }
+  .prix-box span { display: block; font-size: 12px; opacity: 0.9; margin-top: 3px; }
+  .encadreur { display: flex; align-items: center; gap: 12px; background: #eff6ff; padding: 12px; border-radius: 14px; margin-bottom: 20px; }
+  .encadreur .photo { width: 48px; height: 48px; background: #2563eb; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; flex-shrink: 0; }
+  .encadreur b { font-size: 14px; color: #1e40af; }
+  .encadreur span { font-size: 12px; color: #555; }
+  label { display: block; font-weight: 700; font-size: 13px; margin: 16px 0 6px; color: #222; }
+  input, select { width: 100%; padding: 13px 14px; border: 2px solid #e5e5e5; border-radius: 12px; font-size: 15px; outline: none; background: #fafafa; }
+  input:focus, select:focus { border-color: #7c3aed; background: white; }
+  button { width: 100%; margin-top: 22px; padding: 16px; background: linear-gradient(90deg, #7c3aed, #2563eb); color: white; border: none; border-radius: 14px; font-size: 17px; font-weight: 800; cursor: pointer; box-shadow: 0 8px 20px rgba(124,58,237,0.35); }
+  .complet { display: none; text-align: center; padding: 20px; background: #fef2f2; border-radius: 14px; }
+  .complet h2 { color: #dc2626; }
+  .complet p { color: #555; margin-top: 8px; line-height: 1.6; font-size: 14px; }
+  .footer { text-align: center; font-size: 11px; color: #999; margin-top: 15px; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="hero">
+    <span class="badge">🔥 FORMATION - PLACES LIMITÉES À 25</span>
+    <h1>Maîtriser la Base<br><span>de HTML et CSS</span></h1>
+    <p>Tu n'as jamais codé ? Pas grave.<br>En 1 séance, tu crées ta première page HTML & CSS comme un pro.</p>
+  </div>
+
+  <div class="avantages">
+    <div><b>💻</b><span>100% PRATIQUE</span></div>
+    <div><b>🎓</b><span>DÉBUTANT OK</span></div>
+    <div><b>📱</b><span>TÉLÉPHONE OK</span></div>
+  </div>
+
+  <div class="card">
+    <div class="places-box">
+      <b id="texte-places">⏳ Chargement des places...</b>
+      <div class="barre"><div class="remplissage" id="barre-remplissage"></div></div>
+      <small>Maximum : 25 personnes. Après 25, les inscriptions se ferment.</small>
+    </div>
+
+    <div class="prix-box">
+      <b>💰 3.000 FC / Séance</b>
+      <span>Payable le jour de la formation - Bien noté</span>
+    </div>
+
+    <div class="encadreur">
+      <div class="photo">M</div>
+      <div><b>Ing. Mbwangi Kivanga Exaucé</b><br><span>Encadreur • Étudiant L2 Analyse et Programmation</span></div>
+    </div>
+
+    <div class="complet" id="message-complet">
+      <h2>🚫 COMPLET !</h2>
+      <p>Les 25 places sont déjà prises.<br>Merci pour ton intérêt.<br>Suis la prochaine session, on va annoncer une nouvelle date.</p>
+    </div>
+
+    <!-- 👉 TON GMAIL EST ICI : mbwangiexauce70@gmail.com - Ne touche pas si c'est bon -->
+    <form id="form-inscription" action="https://formsubmit.co/mbwangiexauce70@gmail.com" method="POST">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_subject" value="Nouvel inscrit - Formation HTML CSS">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https:
+
+      <label>👤 Nom complet *</label>
+      <input type="text" name="Nom complet" placeholder="Ex: Mbwangi Exaucé" required>
+
+      <label>📲 Numéro WhatsApp *</label>
+      <input type="tel" name="Téléphone" placeholder="Ex: +243 81 234 56 78" required>
+
+      <label>📧 Email (si tu en as)</label>
+      <input type="email" name="Email" placeholder="Ex: nom@gmail.com">
+
+      <label>🎓 Ta Classe *</label>
+      <select name="Classe" required>
+        <option value="">-- Choisis ta classe --</option>
+        <option>L1 Analyse et Programmation</option>
+        <option>L2 Analyse et Programmation</option>
+        <option>L3 Analyse et Programmation</option>
+        <option>L1 Réseau</option>
+        <option>L2 Réseau</option>
+        <option>L3 Réseau</option>
+        <option>Je ne suis pas de l'université</option>
+      </select>
+
+      <label>🏫 Ton Université / Institut *</label>
+      <select name="Université" required>
+        <option value="">-- Choisis ton université --</option>
+        <option>EIFI - École Informatique des Finances</option>
+        <option>ISIPA</option>
+        <option>UNIKIN</option>
+        <option>UPC - Université Protestante au Congo</option>
+        <option>UCC</option>
+        <option>ISTA</option>
+        <option>ISC</option>
+        <option>Autre Université / Institut</option>
+        <option>Je ne suis pas de l'université</option>
+      </select>
+
+      <label>📍 Quartier / Ville</label>
+      <input type="text" name="Quartier" placeholder="Ex: Kinshasa">
+
+      <label>📊 Ton niveau ?</label>
+      <select name="Niveau">
+        <option>Débutant - Je n'ai jamais codé</option>
+        <option>J'ai déjà touché un peu</option>
+        <option>Intermédiaire</option>
+      </select>
+
+      <label>📱 Tu viens avec quel appareil ?</label>
+      <select name="Appareil">
+        <option>Téléphone</option>
+        <option>Ordinateur / Laptop</option>
+        <option>Tablette</option>
+      </select>
+
+      <button type="submit" id="btn-inscrire">🚀 JE M'INSCRIS - 3.000 FC →</button>
+      <p class="footer">En t'inscrivant, tu confirmes que tu as bien noté :<br><b>3.000 FC par séance, payable le jour de la formation.</b></p>
+    </form>
+  </div>
+</div>
+
+<script>
+  // ============================================
+  // 👉👉👉 C'EST ICI QUE TU MODIFIES LE NOMBRE D'INSCRITS 👈👈👈
+  // Tu reçois 1 email dans Gmail = 1 inscrit
+  // Exemple : Si tu as 3 inscrits, tu mets : let inscritsActuels = 3;
+  // Si tu as 25 inscrits, tu mets 25 et le formulaire se ferme tout seul !
+  // ============================================
+  let inscritsActuels = 0; // <-- CHANGE SEULEMENT CE CHIFFRE ICI !!!
+
+  const MAX = 25;
+  let restes = MAX - inscritsActuels;
+  const texte = document.getElementById('texte-places');
+  const barre = document.getElementById('barre-remplissage');
+  const form = document.getElementById('form-inscription');
+  const complet = document.getElementById('message-complet');
+  if (restes <= 0) {
+    texte.textContent = "🚫 COMPLET - 25 / 25 places prises";
+    barre.style.width = "100%";
+    form.style.display = "none";
+    complet.style.display = "block";
+  } else {
+    texte.textContent = "🔥 Il reste " + restes + " places sur 25 - Dépêche-toi !";
+    barre.style.width = ((inscritsActuels / MAX) * 100) + "%";
+  }
+</script>
+
+</body>
+</html>
